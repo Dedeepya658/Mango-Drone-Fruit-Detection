@@ -2,17 +2,17 @@
 
 ## Project Overview
 
-This project is a software-based drone simulation platform designed to detect mangoes and support intelligent harvesting decisions.
+This project is a software-based drone simulation platform for detecting mangoes and supporting intelligent harvesting decisions using computer vision and deep learning.
 
-The system uses computer vision and deep learning to identify mangoes in orchard images and distinguish between raw and ripe mangoes.
+The system detects mangoes in orchard images, identifies their ripeness stages, and simulates drone movement for harvesting selected fruits.
 
 ## Objectives
 
 - Detect mangoes in orchard images.
-- Identify raw and ripe mangoes.
-- Simulate autonomous drone movement.
-- Plan harvesting based on fruit detection.
-- Visualize detection and simulation results.
+- Classify mangoes based on ripeness.
+- Plan drone paths for harvesting.
+- Simulate autonomous drone missions.
+- Visualize fruit detection and harvest planning.
 
 ## Technologies Used
 
@@ -25,18 +25,18 @@ The system uses computer vision and deep learning to identify mangoes in orchard
 
 ## Main Modules
 
-- Fruit Detection
+- Mango Detection
 - Ripeness Classification
 - Drone Path Planning
 - Drone Simulation
 - Harvest Planning
 - Mission Simulation
 
-## Dataset
+## Sample Prediction
 
-The project uses mango detection, ripeness and orchard image datasets.
+The following image shows mango detection, ripeness stages, harvest targets, and the planned drone route.
 
-Dataset files are not included in this repository. Please configure the dataset paths locally before running the project.
+![Drone Harvest Route](drone_harvest_route.png.jpg)
 
 ## Installation
 
@@ -47,19 +47,7 @@ git clone https://github.com/Dedeepya658/Mango-Drone-Fruit-Detection.git
 cd Mango-Drone-Fruit-Detection
 ```
 
-Create a virtual environment:
-
-```bash
-python -m venv venv
-```
-
-Activate the environment on Windows:
-
-```bash
-venv\Scripts\activate
-```
-
-Install dependencies:
+Install the required packages:
 
 ```bash
 pip install -r requirements.txt
@@ -67,17 +55,13 @@ pip install -r requirements.txt
 
 ## Running the Project
 
-Run the main application using the appropriate entry-point file:
-
 ```bash
 python app.py
 ```
 
-If your application uses a different entry point, replace `app.py` with the correct file.
-
 ## Project Status
 
-This project is developed as an academic software engineering and computer vision project.
+Academic software engineering and computer vision project.
 
 ## Author
 
