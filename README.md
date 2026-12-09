@@ -141,12 +141,6 @@ The following image demonstrates mango detection, ripeness stages, harvest targe
 
 ![Drone Harvest Route Simulation](drone_harvest_route.png.jpg)
 
-### System Architecture
-
-The architecture diagram shows the relationship between the datasets, trained models, processing pipeline, estimates, storage, and output interface.
-
-![System Architecture](project_architecture.png)
-
 ## Installation
 
 ### Prerequisites
