@@ -2,27 +2,27 @@
 
 ## Project Overview
 
-The **AI-Based Autonomous Drone Simulation for Ripened Fruit Detection** is a software-based platform designed to support intelligent fruit harvesting through computer vision, deep learning, and drone simulation.
+The **AI-Based Autonomous Drone Simulation for Ripened Fruit Detection** is a software-based platform designed to support intelligent fruit harvesting using computer vision, deep learning, and drone simulation.
 
-The system processes orchard images to detect mangoes, classify their ripeness stages, select suitable fruits for harvesting, and plan an optimized drone visiting route.
+The system processes orchard images to detect mangoes, classify their ripeness stages, select suitable fruits for harvesting, and plan a drone visiting route.
 
-The project combines mango detection, ripeness classification, harvest planning, drone path planning, and mission simulation into a single workflow. It also provides a Streamlit-based interface for visualizing detection results, statistics, and simulated harvesting routes.
+The project integrates mango detection, ripeness classification, harvest planning, drone path planning, and mission simulation into a single workflow. A Streamlit interface provides visualizations of detection results, statistics, and simulated harvesting routes.
 
 This project focuses on software simulation and decision support. A physical drone is not required.
 
-## Project Objectives
+## Objectives
 
 - Detect mangoes in orchard images using deep learning.
-- Identify the ripeness stage of detected mangoes.
-- Select suitable mangoes for harvesting based on ripeness and confidence criteria.
+- Classify detected mangoes according to their ripeness.
+- Select suitable mangoes for harvesting.
 - Generate a visiting sequence for selected harvest targets.
 - Simulate drone movement through the orchard.
 - Estimate travel time and total mission duration.
-- Visualize detection results, harvest decisions, and drone routes through a dashboard.
+- Visualize detection results, harvest decisions, and drone routes.
 
 ## System Architecture
 
-The following architecture illustrates the complete workflow of the project, including datasets, trained models, processing pipeline, mission estimates, data storage, and the Streamlit interface.
+The architecture illustrates the complete workflow of the project, including datasets, trained models, processing pipeline, mission estimates, data storage, and the output interface.
 
 ![Mango Drone Project Architecture](project_architecture.png)
 
@@ -32,34 +32,34 @@ The following architecture illustrates the complete workflow of the project, inc
 |---|---|
 | Python | Main programming language |
 | YOLOv8 | Mango object detection |
-| CNN / ResNet | Ripeness classification, as represented in the system architecture |
+| CNN / ResNet | Ripeness classification, as represented in the architecture |
 | PyTorch | Deep learning framework |
-| OpenCV | Image processing and computer vision |
+| OpenCV | Image processing |
 | Streamlit | Interactive application interface |
 | NumPy | Numerical operations |
 | Pandas | Data handling and analysis |
 
 ## Datasets
 
-The project uses three types of datasets:
+The project uses three types of datasets.
 
-### 1. Mango Detection Dataset
+### Mango Detection Dataset
 
 Used to train and evaluate the mango object detection model.
 
 The detection model identifies mangoes in orchard images and generates bounding boxes with confidence scores.
 
-### 2. Mango Ripeness Dataset
+### Mango Ripeness Dataset
 
 Used for ripeness classification.
 
 The classification stage identifies the maturity of detected mangoes based on the trained classification model.
 
-### 3. Orchard Dataset
+### Orchard Dataset
 
-Used for testing the detection and harvesting workflow in orchard environments.
+Used to test the detection and harvesting workflow in orchard environments.
 
-The orchard images provide the input for the integrated detection, harvest selection, and drone simulation pipeline.
+The orchard images provide input for the integrated detection, harvest selection, and drone simulation pipeline.
 
 **Note:** Dataset files are not included in this repository. Dataset paths must be configured locally before running the project.
 
@@ -85,7 +85,7 @@ The detection stage generates:
 
 Each detected mango is passed to the ripeness classification stage.
 
-The system classifies mangoes into ripeness categories represented in the project, including:
+The system classifies mangoes into ripeness categories represented in the project:
 
 - Unripe
 - Early ripe
@@ -121,6 +121,39 @@ The Streamlit interface displays the outputs of the processing pipeline, includi
 - Simulated drone route
 - Mission time estimates
 
+## Model Evaluation
+
+The mango detector was evaluated using the detector evaluation pipeline.
+
+### Detection Metrics
+
+| Metric | Score |
+|---|---:|
+| Precision | 97.4% |
+| Recall | 93.6% |
+| mAP@50 | 97.7% |
+| mAP@50–95 | 87.0% |
+
+### Evaluation Results
+
+The detector achieved a precision of 97.4% and a recall of 93.6%. The mAP@50 score was 97.7%, while mAP@50–95 was 87.0%.
+
+These results indicate good mango detection performance on the evaluated dataset.
+
+The metrics represent the object detection model and should not be interpreted as the evaluation scores of the complete drone harvesting system or the ripeness classifier.
+
+### Detector Evaluation Visualization
+
+![Detector Evaluation](detector_evaluation.png)
+
+## Sample Results
+
+### Drone Harvest Route Simulation
+
+The following image demonstrates mango detection, ripeness stages, harvest targets, and the planned drone route.
+
+![Drone Harvest Route Simulation](drone_harvest_route.png.jpg)
+
 ## Main Modules
 
 | Module | Description |
@@ -132,14 +165,6 @@ The Streamlit interface displays the outputs of the processing pipeline, includi
 | Drone Simulation | Simulates drone movement through the orchard |
 | Mission Simulation | Combines route planning and mission estimation |
 | Dashboard | Displays detection, classification, and simulation results |
-
-## Sample Results
-
-### Drone Harvest Route Simulation
-
-The following image demonstrates mango detection, ripeness stages, harvest targets, and the planned drone route.
-
-![Drone Harvest Route Simulation](drone_harvest_route.png.jpg)
 
 ## Installation
 
@@ -174,4 +199,94 @@ venv\Scripts\activate
 ### 3. Install Dependencies
 
 ```bash
-pip install
+pip install -r requirements.txt
+```
+
+### 4. Configure Dataset Paths
+
+Download or prepare the required mango detection, mango ripeness, and orchard datasets.
+
+Configure the dataset paths according to the project scripts and configuration files.
+
+## Running the Project
+
+The repository contains application and dashboard modules.
+
+If `app.py` is the main Streamlit application, run:
+
+```bash
+streamlit run app.py
+```
+
+If `dashboard.py` is the main interface, run:
+
+```bash
+streamlit run dashboard.py
+```
+
+Use the entry point configured for your final application.
+
+## Project Structure
+
+```text
+Mango-Drone-Fruit-Detection/
+│
+├── README.md
+├── requirements.txt
+├── .gitignore
+│
+├── app.py
+├── dashboard.py
+├── inference.py
+├── batch_inference.py
+├── tiled_inference.py
+├── integrate_detection_ripeness.py
+│
+├── drone_path_planner.py
+├── drone_simulation.py
+├── harvest_planner.py
+├── harvest_planning.py
+├── mission_simulation.py
+│
+├── prepare_detector_v2.py
+├── prepare_detector_v4.py
+├── prepare_detector_v4_combined.py
+├── prepare_ripeness_dataset.py
+├── dataset_check.py
+├── check_annotations.py
+├── check_orchard_v4.py
+├── orchard_ripeness_labeler.py
+├── test_ripeness_classes.py
+│
+├── drone_harvest_route.png.jpg
+├── project_architecture.png
+├── detector_evaluation.png
+│
+├── datasets/
+│   └── Dataset files are not included
+│
+└── runs/
+    └── Training and inference outputs
+```
+
+## Future Improvements
+
+- Improve detection performance in complex orchard environments.
+- Enhance ripeness classification accuracy.
+- Improve drone route optimization.
+- Incorporate obstacle-aware path planning.
+- Extend the simulation to support additional fruit types.
+- Improve dashboard visualization and mission analytics.
+
+## Project Type
+
+Academic Software Engineering and Computer Vision Project
+
+## Author
+
+**Dedeepya Vaddinuri**
+
+Integrated MTech in Software Engineering  
+VIT Vellore
+
+GitHub: [Dedeepya658](https://github.com/Dedeepya658)
