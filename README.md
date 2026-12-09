@@ -144,7 +144,7 @@ The metrics represent the object detection model and should not be interpreted a
 
 ### Detector Evaluation Visualization
 
-![Detector Evaluation](detector_evaluation.png)
+![Detector Evaluation](detector_evaluation.png.png)
 
 ## Sample Results
 
